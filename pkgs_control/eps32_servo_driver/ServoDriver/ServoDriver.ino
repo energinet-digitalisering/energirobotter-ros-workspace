@@ -70,11 +70,11 @@ struct_message myData;
 #define CMD_JOINT 121
 
 // set the max ID.
-int MAX_ID = 20;
+int MAX_ID = 50;
 
 // modeSelected.
 // set the SERIAL_FORWARDING as true to control the servos with USB.
-bool SERIAL_FORWARDING = false;
+bool SERIAL_FORWARDING = true;
 
 // OLED Screen Dispaly.
 // Row1: MAC address.
@@ -110,7 +110,7 @@ StaticJsonDocument<256> jsonCmdReceive;
 
 
 void setup() {
-  Serial.begin(115200);
+  Serial.begin(921600);
   while(!Serial) {}
 
   espNowInit();
