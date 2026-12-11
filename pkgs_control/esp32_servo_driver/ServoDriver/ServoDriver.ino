@@ -8,9 +8,9 @@
 // #define SERVO_TYPE_SC     // SC09   (1024 steps, 210 deg)
 
 // --- WiFi access point (AP) ---
-// Give every board its own SSID (e.g. "ESP32_SERVO_0") so you can tell them apart.
+// Give every board its own SSID (e.g. "ESP32_DEV_0") so you can tell them apart.
 // The password must be at least 8 characters.
-const char* AP_SSID = "ESP32_DEV";
+const char* AP_SSID = "ESP32_DEV_X";
 const char* AP_PWD  = "12345678";
 
 // --- WiFi station (STA), only used when DEFAULT_WIFI_MODE is 2 ---
