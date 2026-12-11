@@ -98,7 +98,7 @@ The camera can only be served in the headset over a secure connection, for this 
    cd energinet/
    shumble
    sw
-   ros2 launch energirobotter_bringup teleoperation_vuer.launch.py camera_source:=ros stereo_enabled:=false ik_enabled:=true rviz:=false
+   ros2 launch energirobotter_bringup teleoperation_vuer.launch.py camera_enabled:=false stereo_enabled:=false ik_enabled:=true rviz:=true
    ```
    > Only set `rviz:=true` if a display is connected to the computer. 
 
