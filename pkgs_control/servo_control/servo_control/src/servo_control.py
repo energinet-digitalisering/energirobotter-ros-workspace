@@ -202,7 +202,11 @@ class ServoControl:
 
         angle_delta = angle_target - self.angle
 
-        raw_vel = angle_delta / t_d
+        if t_d != 0.0:
+            raw_vel = angle_delta / t_d
+        else:
+            raw_vel = 0.0
+
         self.velocity_samples.append(raw_vel)
 
         if len(self.velocity_samples) > self.vel_avg_window:
