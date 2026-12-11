@@ -1,21 +1,14 @@
-# ESP32 Servo Driver
+# ESP32 Servo Driver 
 
 Waveshare Servo Driver with ESP32 (ST3215 / SC09)
 
-Based on: Waveshare Servo Driver with ESP32
-Original source: https://github.com/waveshare/Servo-Driver-with-ESP32
-Original copyright: Copyright (c) 2022 Waveshare
-
-This project contains modifications and improvements to the original Waveshare code.
-The original code is licensed under the MIT License.
-
 Firmware for the [Waveshare Servo Driver with ESP32](https://www.waveshare.com/wiki/Servo_Driver_with_ESP32) board, based on Waveshare's sample program. It controls serial bus servos through a web page, JSON commands over USB serial, and ESP-NOW (leader/follower).
 
-This repo keeps **one codebase for both servo types**. Each board runs only one type, so the type is chosen at compile time with a single line in `ServoDriver/config.h`.
+This repo keeps **one codebase for both servo types**. Each board runs only one type, so the type is chosen at compile time. All per-board settings, including the servo type, sit in one block at the top of `ServoDriver/ServoDriver.ino`.
 
 ## Quick start
 
-1. Install the Arduino IDE and the ESP32 board package.
+1. Install the Arduino IDE and the ESP32 board package. On Linux, follow [docs/LINUX.md](docs/LINUX.md) for steps 1, 2 and 5 (IDE, libraries, serial port access, upload).
 2. Install the libraries listed under [Requirements](#requirements).
 3. Open `ServoDriver/ServoDriver.ino`.
 4. Edit the **USER CONFIGURATION** block at the top:
@@ -84,7 +77,7 @@ If that happened:
 | Adafruit NeoPixel | RGB LEDs |
 | ArduinoJson | JSON serial commands |
 
-`WiFi`, `WebServer`, `esp_now` and `Preferences` come with the ESP32 board package. Library versions are not pinned yet.
+`WiFi`, `WebServer`, `esp_now` and `Preferences` come with the ESP32 board package. Library versions are not pinned yet. Add the versions you build with here once you have a working build.
 
 Waveshare's resources (sample program, libraries, open-source robot structures) are linked from the [product wiki](https://www.waveshare.com/wiki/Servo_Driver_with_ESP32).
 
@@ -121,6 +114,8 @@ Torque commands go to all servos (ID 254).
 | `RGB_CTRL.h` | LED control |
 | `PreferencesConfig.h` | ESP32 Preferences storage setup |
 | `WEBPAGE.h` | The web page (HTML embedded in firmware) |
+
+The Linux setup guide is in `docs/LINUX.md` at the repo root.
 
 ## Status and known issues
 
