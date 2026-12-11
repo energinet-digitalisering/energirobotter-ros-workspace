@@ -45,7 +45,7 @@ In **Tools > Manage Libraries** install:
 - **Adafruit NeoPixel**
 - **ArduinoJson**
 
-**SCServo** is not installed this way. Get Waveshare's `ServoDriverST` download from the [Waveshare wiki](https://www.waveshare.com/wiki/ST3215_Servo), unzip it, and copy the `SCServo` folder into your sketchbook's `libraries` folder. That is the Linux equivalent of Waveshare's `Documents\Arduino\libraries`:
+**SCServo** is not installed this way. Get Waveshare's `ServoDriverST` download from the [Waveshare wiki](https://www.waveshare.com/wiki/ST3215_Servo) (or download directly [here](https://files.waveshare.com/wiki/ST3215_Servo/ST_Servo.zip)), unzip it, and copy the `SCServo` folder into your sketchbook's `libraries` folder. That is the Linux equivalent of Waveshare's `Documents\Arduino\libraries`:
 
 ```bash
 mkdir -p ~/Arduino/libraries

@@ -9,7 +9,7 @@ This repo keeps **one codebase for both servo types**. Each board runs only one 
 ## Quick start
 
 1. Install the Arduino IDE and the ESP32 board package. On Linux, follow [docs/LINUX.md](docs/LINUX.md) for steps 1, 2 and 5 (IDE, libraries, serial port access, upload).
-2. Install the libraries listed under [Requirements](#requirements).
+2. Install the libraries listed under [Requirements](#requirements) (also described in [docs/LINUX.md](docs/LINUX.md)).
 3. Open `ServoDriver/ServoDriver.ino`.
 4. Edit the **USER CONFIGURATION** block at the top:
    - Enable **exactly one** servo type:
@@ -70,14 +70,14 @@ If that happened:
 
 ## Requirements
 
-| Library | Used for |
-|---|---|
-| SCServo (Waveshare's "ST/SC serial bus servo control library" for Arduino IDE) | Servo protocol (`SMS_STS`, `SCSCL`) |
-| Adafruit SSD1306 and Adafruit GFX | OLED display |
-| Adafruit NeoPixel | RGB LEDs |
-| ArduinoJson | JSON serial commands |
+| Library | Used for | Tested version |
+|---|---|---|
+| SCServo (Waveshare's "ST/SC serial bus servo control library" for Arduino IDE) | Servo protocol (`SMS_STS`, `SCSCL`) | [Download](https://files.waveshare.com/wiki/ST3215_Servo/ST_Servo.zip) |
+| Adafruit SSD1306 and Adafruit GFX | OLED display | 2.5.18 |
+| Adafruit NeoPixel | RGB LEDs | 1.15.6 |
+| ArduinoJson | JSON serial commands | 7.4.3 |
 
-`WiFi`, `WebServer`, `esp_now` and `Preferences` come with the ESP32 board package. Library versions are not pinned yet. Add the versions you build with here once you have a working build.
+`WiFi`, `WebServer`, `esp_now` and `Preferences` come with the ESP32 board package.
 
 Waveshare's resources (sample program, libraries, open-source robot structures) are linked from the [product wiki](https://www.waveshare.com/wiki/Servo_Driver_with_ESP32).
 
@@ -92,7 +92,7 @@ From the page you can search for servos, select the active servo, move it, chang
 
 ## JSON commands over USB serial
 
-115200 baud, one JSON object per line (end with `\n`). These work while serial forwarding is off.
+921600 baud, one JSON object per line (end with `\n`). These work while serial forwarding is off.
 
 | Action | Command |
 |---|---|
@@ -116,11 +116,3 @@ Torque commands go to all servos (ID 254).
 | `WEBPAGE.h` | The web page (HTML embedded in firmware) |
 
 The Linux setup guide is in `docs/LINUX.md` at the repo root.
-
-## Status and known issues
-
-- **Not build-tested yet.** The type selector was added on top of Waveshare's newest sample files, and neither configuration has been compiled from this repo. The ST config in particular still needs a first test on hardware.
-- **Joint command argument mapping.** In `BOARD_DEV.h`, `CMD_JOINT` calls `WriteServoPos(id, pos, spd, acc)`, but the function signature is `(ID, Position, time, Speed)`. So `"spd"` lands in the `time` parameter and `"acc"` in `Speed`, and the `"tim"` key documented above is never read. Check this before relying on joint speed.
-- **Shared code calls both APIs.** `CONNECT.h` and `STSCTRL.h` call `st.WritePos(...)` and `st.WritePosEx(...)` for both types, chosen at run time by `SERVO_TYPE_SELECT`. If the ST build fails to compile on one of these calls, the method does not exist in the `SMS_STS` class and that branch needs a type-specific `#if`.
-- **LED brightness** is 255 (full) in `RGB_CTRL.h`. Older versions used 3.
-- **Licensing:** the code derives from Waveshare's sample program. Check its license terms before making the repo public.
