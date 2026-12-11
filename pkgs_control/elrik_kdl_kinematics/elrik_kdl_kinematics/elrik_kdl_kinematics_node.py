@@ -42,8 +42,6 @@ class ElrikKdlKinematics(Node):
         # Publishers
         self.joint_state_pub = self.create_publisher(JointState, "/joint_states", 10)
 
-        # Timers
-        self.timer = self.create_timer(0.1, self.callback_timer_publish_joint_states)
 
         # Node variables
         self.urdf = self.retrieve_urdf()
@@ -94,6 +92,10 @@ class ElrikKdlKinematics(Node):
                 end_effector.chain = chain
                 end_effector.fk_solver = fk_solver
                 end_effector.ik_solver = ik_solver
+
+
+        # Timers
+        self.timer = self.create_timer(0.1, self.callback_timer_publish_joint_states)
 
         self.get_logger().info(f"Kinematics node ready!")
 
