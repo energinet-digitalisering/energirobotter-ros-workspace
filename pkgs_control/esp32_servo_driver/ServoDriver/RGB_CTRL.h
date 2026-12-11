@@ -1,7 +1,7 @@
 
 // WS2812:
 #include <Adafruit_NeoPixel.h>
-#define BRIGHTNESS  255
+#define BRIGHTNESS  8
 
 int RAINBOW_STATUS = 0;
 
