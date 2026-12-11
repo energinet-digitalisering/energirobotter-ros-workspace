@@ -205,7 +205,8 @@ void jsonCmdReceiveHandler()
 												jsonCmdReceive["id"],
 												jsonCmdReceive["pos"],
 												jsonCmdReceive["spd"],
-                        jsonCmdReceive["acc"]
+                        jsonCmdReceive["tim"],
+                        jsonCmdReceive["acc"] | (int)ServoInitACC
 												);break;
     case CMD_SET_MIDDLE:	
                         setMiddle(

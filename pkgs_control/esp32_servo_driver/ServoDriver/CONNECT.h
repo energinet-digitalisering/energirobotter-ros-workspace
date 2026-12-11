@@ -53,7 +53,11 @@ void activeCtrl(int cmdInput){
         servoStop(listID[activeNumInList]);
       }
       else if(modeRead[listID[activeNumInList]] == 3){
+#if defined(SERVO_TYPE_SC)
         st.WritePos(listID[activeNumInList], 0, 0, 0);
+#else
+        servoStop(listID[activeNumInList]);
+#endif
       }
       break;
     case 3:servoTorque(listID[activeNumInList],0);Torque_List[activeNumInList] = false;break;
@@ -74,7 +78,9 @@ void activeCtrl(int cmdInput){
           st.WritePosEx(listID[activeNumInList], 10000, activeServoSpeed, ServoInitACC);
         }
         else if(SERVO_TYPE_SELECT == 2){
+#if defined(SERVO_TYPE_SC)
           st.WritePos(listID[activeNumInList], 0, rangeCtrl(activeServoSpeed,200,999), 0);
+#endif
         }
       }
       break;
@@ -94,7 +100,9 @@ void activeCtrl(int cmdInput){
           st.WritePosEx(listID[activeNumInList], -10000, activeServoSpeed, ServoInitACC);
         }
         else if(SERVO_TYPE_SELECT == 2){
+#if defined(SERVO_TYPE_SC)
           st.WritePos(listID[activeNumInList], 0, rangeCtrl(activeServoSpeed,200,999)+1024, 0);
+#endif
         }
       }
       break;
@@ -262,13 +270,20 @@ void wifiInit(){
 }
 
 
-void OnDataSent(const uint8_t *mac_addr, esp_now_send_status_t status) {
+// The first parameter of the ESP-NOW callbacks differs between Arduino-ESP32 core versions
+// (a MAC address pointer in older cores, a pointer to an info struct in newer ones).
+// The template lets the compiler deduce it from esp_now_register_*_cb(), so the same code
+// builds on both. The parameter is not used.
+template <typename InfoT>
+void OnDataSent(const InfoT *info, esp_now_send_status_t status) {
   Serial.print("\r\nLast Packet Send Status:\t");
   Serial.println(status == ESP_NOW_SEND_SUCCESS ? "Delivery Success" : "Delivery Fail");
 }
 
 
-void OnDataRecv(const uint8_t * mac, const uint8_t *incomingData, int len) {
+// Same reason as OnDataSent: the first parameter type depends on the core version.
+template <typename InfoT>
+void OnDataRecv(const InfoT *info, const uint8_t *incomingData, int len) {
   if(DEV_ROLE == 2){
     memcpy(&myData, incomingData, sizeof(myData));
     myData.Spd_send = abs(myData.Spd_send);

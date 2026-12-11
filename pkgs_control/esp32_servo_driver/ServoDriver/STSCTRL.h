@@ -151,8 +151,15 @@ void servoStop(byte servoID){
 void servoTorque(byte servoID, u8 enableCMD){
   st.EnableTorque(servoID, enableCMD);
 }
-void WriteServoPos(u8 ID, s16 Position, u16 time = 0, u8 Speed = 0) {
-    st.WritePos(ID, Position, time, Speed);
+// Move one servo to a raw position (used by the JSON joint command).
+//   ST3215: WritePosEx(ID, Position, Speed, ACC)   Time is ignored.
+//   SC09:   WritePos(ID, Position, Time, Speed)    ACC is ignored.
+void WriteServoPos(u8 ID, s16 Position, u16 Speed, u16 Time, u8 ACC) {
+#if defined(SERVO_TYPE_ST)
+  st.WritePosEx(ID, Position, Speed, ACC);
+#elif defined(SERVO_TYPE_SC)
+  st.WritePos(ID, Position, Time, Speed);
+#endif
 }
 
 void servoTorqueCtrl(byte servoID, u8 enableCMD){
