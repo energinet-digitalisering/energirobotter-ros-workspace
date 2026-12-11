@@ -1,14 +1,40 @@
-// WIFI_AP settings.
+// ============================================================
+//  USER CONFIGURATION
+//  Edit this section for each board, then upload.
+// ============================================================
+
+// --- Servo type: enable exactly ONE of the two lines ---
+#define SERVO_TYPE_ST        // ST3215 (4096 steps, 360 deg)
+// #define SERVO_TYPE_SC     // SC09   (1024 steps, 210 deg)
+
+// --- WiFi access point (AP) ---
+// Give every board its own SSID (e.g. "ESP32_SERVO_0") so you can tell them apart.
+// The password must be at least 8 characters.
 const char* AP_SSID = "ESP32_DEV";
 const char* AP_PWD  = "12345678";
 
-// WIFI_STA settings.
-const char* STA_SSID = "OnePlus 8";
-const char* STA_PWD  = "40963840";
+// --- WiFi station (STA), only used when DEFAULT_WIFI_MODE is 2 ---
+const char* STA_SSID = "YOUR_WIFI_SSID";
+const char* STA_PWD  = "YOUR_WIFI_PASSWORD";
 
-// the MAC address of the device you want to ctrl.
+// set the default wifi mode here.
+// 1 as [AP] mode, it will not connect other wifi.
+// 2 as [STA] mode, it will connect to know wifi.
+#define DEFAULT_WIFI_MODE 1
+
+// set the default role here.
+// 0 as normal mode.
+// 1 as leader, ctrl other device via ESP-NOW.
+// 2 as follower, can be controled via ESP-NOW.
+#define DEFAULT_ROLE 0
+
+// the MAC address of the device you want to ctrl (ESP-NOW).
 uint8_t broadcastAddress[] = {0x88, 0x57, 0x21, 0x74, 0xB4, 0x84};
 // uint8_t broadcastAddress[] = {0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF};
+
+// ============================================================
+//  END OF USER CONFIGURATION
+// ============================================================
 
 
 typedef struct struct_message {
@@ -19,17 +45,6 @@ typedef struct struct_message {
 
 // Create a struct_message called myData
 struct_message myData;
-
-// set the default role here.
-// 0 as normal mode.
-// 1 as leader, ctrl other device via ESP-NOW.
-// 2 as follower, can be controled via ESP-NOW.
-#define DEFAULT_ROLE 0
-
-// set the default wifi mode here.
-// 1 as [AP] mode, it will not connect other wifi.
-// 2 as [STA] mode, it will connect to know wifi.
-#define DEFAULT_WIFI_MODE 1
 
 // the uart used to control servos.
 // GPIO 18 - S_RXD, GPIO 19 - S_TXD, as default.

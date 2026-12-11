@@ -2,31 +2,41 @@
 #include <math.h>
 
 
-// === SC Servo ===
-#define CTRL_SC_SERVO
-SCSCL st;
-float ServoDigitalRange = 1023.0;
-float ServoAngleRange   = 210.0;
-float ServoDigitalMiddle= 511.0;
-#define ServoInitACC      0
-#define ServoMaxSpeed     1500
-#define MaxSpeed_X        1500
-#define ServoInitSpeed    1500
-int SERVO_TYPE_SELECT = 2;
-int MAX_MIN_OFFSET = 30;
-#define SMS_STS_ID SCSCL_ID
+// Servo type is chosen in ServoDriver.ino (SERVO_TYPE_ST or SERVO_TYPE_SC).
+#if defined(SERVO_TYPE_ST) && defined(SERVO_TYPE_SC)
+  #error "Define only one of SERVO_TYPE_ST or SERVO_TYPE_SC in ServoDriver.ino"
+#elif defined(SERVO_TYPE_ST)
+  // === ST Servo (ST3215) ===
+  #define CTRL_ST_SERVO
+  SMS_STS st;
+  float ServoDigitalRange  = 4095.0;
+  float ServoAngleRange    = 360.0;
+  float ServoDigitalMiddle = 2047.0;
+  #define ServoInitACC       100
+  #define ServoMaxSpeed      4000
+  #define MaxSpeed_X         4000
+  #define ServoInitSpeed     2000
+  int SERVO_TYPE_SELECT = 1;
+  int MAX_MIN_OFFSET = 30;   // not used for ST, kept so shared code compiles
 
-// === ST Servo ===
-// #define CTRL_ST_SERVO
-// SMS_STS st;
-// float ServoDigitalRange = 4095.0;
-// float ServoAngleRange   = 360.0;
-// float ServoDigitalMiddle= 2047.0;
-// #define ServoInitACC      100
-// #define ServoMaxSpeed     4000
-// #define MaxSpeed_X        4000
-// #define ServoInitSpeed    2000
-// int SERVO_TYPE_SELECT = 1
+#elif defined(SERVO_TYPE_SC)
+  // === SC Servo (SC09) ===
+  #define CTRL_SC_SERVO
+  SCSCL st;
+  float ServoDigitalRange  = 1023.0;
+  float ServoAngleRange    = 210.0;
+  float ServoDigitalMiddle = 511.0;
+  #define ServoInitACC       0
+  #define ServoMaxSpeed      1500
+  #define MaxSpeed_X         1500
+  #define ServoInitSpeed     1500
+  int SERVO_TYPE_SELECT = 2;
+  int MAX_MIN_OFFSET = 30;
+  #undef  SMS_STS_ID         // SCServo.h already defines it; avoid a redefinition warning
+  #define SMS_STS_ID SCSCL_ID
+#else
+  #error "Define either SERVO_TYPE_ST or SERVO_TYPE_SC in ServoDriver.ino"
+#endif
 
 // set the servo ID list.
 byte ID_List[253];
