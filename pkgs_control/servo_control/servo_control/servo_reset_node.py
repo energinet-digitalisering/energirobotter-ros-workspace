@@ -25,11 +25,11 @@ class ServoResetNode(Node):
         )
 
         self.reset_servos(
-            [f"{config_folder_path}/servo_arm_left_params.json"], "/dev/ttyUSB0"
+            [f"{config_folder_path}/servo_arm_left_params.json"], "/dev/serial/by-path/platform-3610000.usb-usb-0:2.1:1.0-port0"
         )
 
         self.reset_servos(
-            [f"{config_folder_path}/servo_arm_right_params.json"], "/dev/ttyUSB1"
+            [f"{config_folder_path}/servo_arm_right_params.json"], "/dev/serial/by-path/platform-3610000.usb-usb-0:2.3:1.0-port0"
         )
 
         time.sleep(1.0)
